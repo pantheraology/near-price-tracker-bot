@@ -1,0 +1,15 @@
+[Unit]
+Description=NEAR Price Tracker Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/near-price-tracker
+EnvironmentFile=/opt/near-price-tracker/.env
+ExecStart=/usr/bin/python3 /opt/near-price-tracker/near_price_tracker.py --loop --daily-summary --interval 300
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
